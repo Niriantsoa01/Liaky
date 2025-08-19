@@ -1,70 +1,52 @@
-# Getting Started with Create React App
+# Chat App - Admin Email Notification Setup
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Firebase Cloud Functions for Email Notifications
 
-## Available Scripts
+This project includes a Firebase Cloud Function to send email notifications to the admin when a new user message is added to Firestore.
 
-In the project directory, you can run:
+### Setup Instructions
 
-### `npm start`
+1. **Navigate to the functions directory:**
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+cd functions
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+2. **Install dependencies:**
 
-### `npm test`
+```bash
+npm install
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+3. **Set Firebase environment config variables:**
 
-### `npm run build`
+You need to set the following environment variables for the Firebase functions:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- `admin.email` - The admin email address to receive notifications.
+- `smtp.host` - SMTP server host.
+- `smtp.port` - SMTP server port.
+- `smtp.secure` - `true` if using SSL (port 465), otherwise `false`.
+- `smtp.user` - SMTP username.
+- `smtp.pass` - SMTP password.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Set them using the Firebase CLI:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+firebase functions:config:set admin.email="admin@example.com" smtp.host="smtp.example.com" smtp.port=587 smtp.secure=false smtp.user="smtp-user" smtp.pass="smtp-password"
+```
 
-### `npm run eject`
+4. **Deploy the cloud functions:**
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+firebase deploy --only functions
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+5. **Testing:**
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Send a message as a user in the chat app. The admin should receive an email notification with the message content.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+Make sure you have the Firebase CLI installed and configured with your project.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+For more information, see the [Firebase Functions documentation](https://firebase.google.com/docs/functions).
